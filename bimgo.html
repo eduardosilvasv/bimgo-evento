@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOBO BINGO - Minha Cartela Digital</title>
+    <!-- Opcional: Adicione as tags PWA e os arquivos de imagem se quiser um ícone na tela inicial do celular -->
+    <!-- Lembre-se de criar os arquivos manifest.json e as imagens PNG para o ícone funcionar -->
+    
+    <style>
+        body {
+            background-color: #000000;
+            color: #E0E0E0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .header {
+            color: #FF00FF; 
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #FF00FF;
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        .bingo-card {
+            width: 100%;
+            max-width: 400px;
+            border-collapse: collapse;
+            border: 3px solid #00FFFF; 
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            margin-top: 5px;
+            /* NOVO: Garante que todas as colunas tenham a mesma largura */
+            table-layout: fixed; 
+        }
+
+        .bingo-card th {
+            background-color: #333333;
+            color: #00FFFF;
+            font-size: 1.3em;
+            padding: 8px 0;
+            border: 1px solid #00FFFF;
+            width: 20%; /* NOVO: Define 20% de largura para cada uma das 5 colunas */
+        }
+
+        .bingo-card td {
+            height: 60px;
+            text-align: center;
+            font-size: 0.7em;
+            font-weight: bold;
+            color: #E0E0E0;
+            border: 1px solid #555555;
+            cursor: pointer;
+            transition: background-color 0.1s;
+            padding: 2px;
+            line-height: 1.2;
+        }
+
+        .bingo-card td.livre {
+            background-color: #FF00FF;
+            color: #000000;
+            font-size: 1em;
+        }
+        
+        .bingo-card td.marcada {
+            background-color: rgba(255, 0, 255, 0.5); 
+            color: #000000;
+            text-shadow: none;
+        }
+
+        /* Estilos dos botões */
+        #btnReivindicar, #btnZerar {
+            margin-top: 15px;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        #btnReivindicar {
+            background-color: #00FFFF;
+            color: #000;
+            display: none; /* Escondido por padrão */
+        }
+        #btnZerar {
+            background-color: #FF00FF;
+            color: #FFF;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        BINGO DE INCLUSÃO DIGITAL CÍVICA
+        <br><span style="font-size: 0.7em;">Cartela Única - Jogo com Múltiplas Rodadas</span>
+    </div>
+
+    <!-- Tabela da Cartela (vazia, será preenchida via JavaScript) -->
+    <table class="bingo-card">
+        <thead>
+            <tr>
+                <th>B</th><th>I</th><th>N</th><th>G</th><th>O</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- As células serão geradas pelo JavaScript para serem únicas -->
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td class="livre">LIVRE</td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+    </table>
+
+    <!-- Botão de Reivindicação de Vitória (Escondido por padrão) -->
+    <button id="btnReivindicar">
+        APERTE AQUI: EU GANHEI! 🏆
+    </button>
+
+    <!-- Botão de ZERAR CARTELA para a nova rodada (Sempre Visível) -->
+    <button id="btnZerar">
+        ZERAR CARTELA / NOVA RODADA
